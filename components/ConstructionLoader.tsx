@@ -16,7 +16,7 @@ const ConstructionLoader: React.FC<ConstructionLoaderProps> = ({ onFinished }) =
       className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#C6C6C5]"
       exit={{ y: '-100%', transition: { duration: 1, ease: [0.7, 0, 0.3, 1] } }}
     >
-      <div className="relative w-40 h-40 mb-10">
+      <div className="relative w-32 h-32 sm:w-40 sm:h-40 mb-8 sm:mb-10">
         <svg viewBox="0 0 100 100" className="w-full h-full">
           <motion.path
             d="M20 80 L50 95 L80 80 L50 65 Z"
@@ -60,10 +60,10 @@ const ConstructionLoader: React.FC<ConstructionLoaderProps> = ({ onFinished }) =
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5 }}
-        className="text-center"
+        className="text-center px-5"
       >
-        <span className="font-architectural text-[0.6rem] tracking-[1em] text-[#535150] uppercase block mb-2">Construction in progress</span>
-        <span className="font-body text-[0.65rem] text-[#535150]/60 uppercase tracking-[0.2em]">The Paradigm Architects</span>
+        <span className="font-architectural text-[0.6rem] tracking-[0.25em] pl-[0.25em] sm:tracking-[1em] sm:pl-[1em] text-[#535150] uppercase block mb-2">Construction in progress</span>
+        <span className="font-body text-[0.65rem] text-[#535150]/60 uppercase tracking-[0.2em]">The Paradigm Group</span>
       </motion.div>
     </motion.div>
   );
