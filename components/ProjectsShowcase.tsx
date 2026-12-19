@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Expand } from 'lucide-react';
 
 import ProjectGallery, { type Origin } from './ProjectGallery.tsx';
+import ProjectModel, { type ProjectModelHandle } from './ProjectModel.tsx';
 import { projects } from './projectsData.ts';
 
 const ProjectsShowcase: React.FC = () => {
@@ -10,6 +11,8 @@ const ProjectsShowcase: React.FC = () => {
     const [direction, setDirection] = useState(0);
     const [origin, setOrigin] = useState<Origin | null>(null);
     const imageRef = useRef<HTMLDivElement>(null);
+    const modelRef = useRef<ProjectModelHandle>(null);
+    const [snapshot, setSnapshot] = useState<string>();
 
     const nextProject = () => {
         setDirection(1);
@@ -24,15 +27,21 @@ const ProjectsShowcase: React.FC = () => {
     const currentProject = projects[currentIndex];
     const cover = currentProject.photos[0];
 
-    // Load every cover up front so sliding between projects never shows a blank card
+    // Load what every card shows first, so sliding between projects never shows a blank one
     useEffect(() => {
-        projects.forEach(({ photos }) => { new Image().src = photos[0].src; });
+        const wide = window.matchMedia('(min-width: 768px)').matches;
+        projects.forEach(({ photos, backdrop, model }) => {
+            new Image().src = backdrop;
+            new Image().src = model ? (wide ? model.stillWide : model.still) : photos[0].src;
+        });
     }, []);
+    const upcoming = [1, 2].flatMap((step) => projects[(currentIndex + step) % projects.length].model?.src ?? []);
 
     // Opening adds a history entry, so the phone's back button closes the gallery
     const openGallery = () => {
         const rect = imageRef.current?.getBoundingClientRect();
         if (!rect) return;
+        setSnapshot(modelRef.current?.snapshot());
         window.history.pushState({ gallery: true }, '');
         setOrigin({
             top: Math.max(0, rect.top),
@@ -83,8 +92,8 @@ const ProjectsShowcase: React.FC = () => {
                         className="absolute inset-0 w-full h-full mix-blend-multiply"
                     >
                         <div
-                            className="absolute inset-0 bg-cover bg-center blur-md"
-                            style={{ backgroundImage: `url("${cover.src}")` }}
+                            className="absolute inset-0 bg-cover bg-center"
+                            style={{ backgroundImage: `url("${currentProject.backdrop}")` }}
                         />
                     </motion.div>
                 </AnimatePresence>
@@ -136,12 +145,16 @@ const ProjectsShowcase: React.FC = () => {
 
                                     {/* Image Element */}
                                     <div ref={imageRef} className="relative w-full h-full rounded-[2rem] sm:rounded-[3rem] overflow-hidden z-10">
-                                        <img
-                                            src={cover.src}
-                                            alt={currentProject.title}
-                                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                                        />
-                                        <span className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#C6C6C5]/90 text-[#535150] group-hover:bg-[#A07457] group-hover:text-white transition-colors duration-300">
+                                        {currentProject.model ? (
+                                            <ProjectModel ref={modelRef} title={currentProject.title} model={currentProject.model} upcoming={upcoming} paused={!!origin} />
+                                        ) : (
+                                            <img
+                                                src={cover.src}
+                                                alt={currentProject.title}
+                                                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                            />
+                                        )}
+                                        <span className="pointer-events-none absolute bottom-4 right-4 sm:bottom-6 sm:right-6 flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#C6C6C5]/90 text-[#535150] group-hover:bg-[#A07457] group-hover:text-white transition-colors duration-300">
                                             <Expand size={18} strokeWidth={1.5} />
                                         </span>
                                     </div>
@@ -199,7 +212,7 @@ const ProjectsShowcase: React.FC = () => {
 
             {/* Pop-open photo gallery */}
             <AnimatePresence>
-                {origin && <ProjectGallery key={currentProject.id} project={currentProject} origin={origin} onClose={closeGallery} />}
+                {origin && <ProjectGallery key={currentProject.id} project={currentProject} origin={origin} snapshot={snapshot} onClose={closeGallery} />}
             </AnimatePresence>
         </section>
     );

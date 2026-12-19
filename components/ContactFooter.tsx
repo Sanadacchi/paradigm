@@ -73,7 +73,7 @@ const ContactFooter: React.FC = () => {
 
           {/* Right: Copyright */}
           <div className="md:text-right">
-            © 2026 by Sanadacchi.
+            © 2026 by Sanadacchi x Zaza.
           </div>
         </div>
       </div>

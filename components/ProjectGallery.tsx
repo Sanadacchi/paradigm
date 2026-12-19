@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, X } from 'lucide-react';
+import { MODEL_BACKDROP } from './ProjectModel.tsx';
 import type { Photo, Project } from './projectsData.ts';
 
 /** Screen position of the tapped card, so the gallery can grow out of it. */
@@ -10,6 +11,8 @@ export interface Origin { top: number; right: number; bottom: number; left: numb
 interface ProjectGalleryProps {
     project: Project;
     origin: Origin;
+    /** Picture of the 3D model as it was turned when tapped, for projects that have one */
+    snapshot?: string;
     onClose: () => void;
 }
 
@@ -53,8 +56,8 @@ const buildRows = (photos: Photo[], targets: number[]) => {
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-const ProjectGallery: React.FC<ProjectGalleryProps> = ({ project, origin, onClose }) => {
-    const { title, photos } = project;
+const ProjectGallery: React.FC<ProjectGalleryProps> = ({ project, origin, snapshot, onClose }) => {
+    const { title, photos, model } = project;
     const cover = photos[0];
     const reduceMotion = useReducedMotion();
     const wide = useIsWide();
@@ -128,15 +131,15 @@ const ProjectGallery: React.FC<ProjectGalleryProps> = ({ project, origin, onClos
                 {/* Same blurred backdrop as the Projects section */}
                 <div className="absolute inset-0 overflow-hidden opacity-40 pointer-events-none">
                     <div
-                        className="absolute -inset-6 bg-cover bg-center blur-md mix-blend-multiply"
-                        style={{ backgroundImage: `url("${cover.thumb}")` }}
+                        className="absolute -inset-6 bg-cover bg-center mix-blend-multiply"
+                        style={{ backgroundImage: `url("${project.backdrop}")` }}
                     />
                 </div>
 
-                {/* The tapped photo, sharp in place, dissolving as the gallery grows out of it */}
+                {/* The tapped photo or model, sharp in place, dissolving as the gallery grows out of it */}
                 {!reduceMotion && (
                     <motion.img
-                        src={cover.src}
+                        src={model ? snapshot ?? (wide ? model.stillWide : model.still) : cover.src}
                         alt=""
                         aria-hidden="true"
                         initial={{ opacity: 1, scale: 1 }}
@@ -147,6 +150,7 @@ const ProjectGallery: React.FC<ProjectGalleryProps> = ({ project, origin, onClos
                         style={{
                             top: origin.top,
                             left: origin.left,
+                            background: model && MODEL_BACKDROP,
                             width: `calc(100% - ${origin.left + origin.right}px)`,
                             height: `calc(100% - ${origin.top + origin.bottom}px)`,
                         }}
