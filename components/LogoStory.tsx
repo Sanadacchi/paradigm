@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Target, Users, Briefcase, Handshake } from 'lucide-react';
 import BricksImage from './img/k7mps01.svg';
 
@@ -10,7 +10,9 @@ const stats = [
   { icon: Handshake, value: "35", label: "Business Partners" },
 ];
 
-const LogoStory: React.FC = () => (
+const LogoStory: React.FC = () => {
+  const [more, setMore] = useState(false);
+  return (
   <section id="philosophy" className="bg-[#C6C6C5] text-[#535150] overflow-hidden">
 
     {/* Part 1: About Us (Text + Bricks Placeholder) */}
@@ -20,14 +22,31 @@ const LogoStory: React.FC = () => (
         <div className="w-full md:w-1/2 space-y-6 sm:space-y-8">
           <h4 className="font-architectural text-xs tracking-[0.2em] text-[#A07457] uppercase">About Us</h4>
           <h2 className="font-architectural text-3xl sm:text-4xl md:text-3xl lg:text-4xl xl:text-5xl leading-tight text-[#535150]">
-            Lorem ipsum
+            Designing spaces. <span className="text-[#A07457]">Shaping better experiences.</span>
           </h2>
           <p className="font-body text-base sm:text-lg leading-relaxed opacity-70">
-            Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+            The Paradigm Architects is the architectural design and consultancy arm of The Paradigm Group. We provide architectural planning, concept and detailed design, space planning, technical documentation, visualisation and professional consultancy, working with clients and project teams to turn ideas into practical, functional and well-considered spaces.
           </p>
-          <button className="group flex items-center gap-3 px-8 py-3 border border-[#535150] rounded-full hover:bg-[#A07457] hover:border-[#A07457] hover:text-white transition-all duration-300 pointer-events-auto cursor-pointer">
-            <span className="uppercase text-xs tracking-widest">Read More</span>
-            <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+          <AnimatePresence initial={false}>
+            {more && (
+              <motion.div
+                id="about-more"
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.5, ease: 'easeOut' }}
+                className="overflow-hidden"
+              >
+                <div className="space-y-4 font-body text-base sm:text-lg leading-relaxed opacity-70">
+                  <p>Our strength is the combination of design thinking, technical expertise and collaboration across the wider Paradigm Group. It lets us support projects from early concepts and planning through to coordinated technical design, while specialist group companies support construction, property and procurement.</p>
+                  <p>We bring together architectural creativity, technical knowledge and a practical understanding of project delivery. Working alongside the other companies in the group, we contribute design leadership and coordination to projects across different sectors.</p>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+          <button onClick={() => setMore((m) => !m)} aria-expanded={more} aria-controls="about-more" className="group flex items-center gap-3 px-8 py-3 border border-[#535150] rounded-full hover:bg-[#A07457] hover:border-[#A07457] hover:text-white transition-all duration-300 pointer-events-auto cursor-pointer">
+            <span className="uppercase text-xs tracking-widest">{more ? 'Read Less' : 'Read More'}</span>
+            <ArrowRight size={16} className={`transition-transform ${more ? '-rotate-90' : 'group-hover:translate-x-1'}`} />
           </button>
         </div>
 
@@ -73,6 +92,7 @@ const LogoStory: React.FC = () => (
     </div>
 
   </section>
-);
+  );
+};
 
 export default LogoStory;

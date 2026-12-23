@@ -166,7 +166,7 @@ const ProjectsShowcase: React.FC = () => {
                                         {currentProject.title}
                                     </p>
                                     <p className="font-body text-xs sm:text-sm text-[#6C5A4C] mt-1">
-                                        {currentIndex + 1} of {projects.length} · View {currentProject.photos.length} photos
+                                        {currentIndex + 1} of {projects.length}{currentProject.location && ` · ${currentProject.location}`} · View {currentProject.photos.length} photos
                                     </p>
                                 </div>
                                 </button>

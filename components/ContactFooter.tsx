@@ -24,7 +24,7 @@ const ContactFooter: React.FC = () => {
         </div>
 
         {/* Right: Info Grid (Takes 7 columns -> 3 internal columns) */}
-        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-8 xl:gap-12 text-sm md:text-base lg:text-sm xl:text-base">
+        <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8 xl:gap-12 text-sm md:text-base lg:text-sm xl:text-base">
 
           {/* Column 1: Head Office */}
           <div className="space-y-4">
@@ -33,21 +33,12 @@ const ContactFooter: React.FC = () => {
               Wing A, 2nd floor, U.L.O Plaza,<br />
               No. 34, Sokode Crescent,<br />
               Wuse, Zone 5, Abuja.<br />
-              <a href="mailto:hello@paradigm.arch" className="block mt-2 py-2 lg:mt-4 lg:py-0 hover:text-[#A07457] transition-colors">hello@paradigm.arch</a>
+              <a href="mailto:theparadigmgroup.ng@gmail.com" className="block mt-2 py-2 lg:mt-4 lg:py-0 break-all hover:text-[#A07457] transition-colors">theparadigmgroup.ng@gmail.com</a>
             </address>
           </div>
 
-          {/* Column 2: Socials */}
-          <div className="space-y-4">
-            <h4 className="font-bold text-[#A07457]">Socials</h4>
-            <ul className="lg:space-y-2 opacity-80">
-              <li><a href="#" className="inline-block py-2.5 lg:py-0 hover:text-[#A07457] transition-colors">Facebook</a></li>
-              <li><a href="#" className="inline-block py-2.5 lg:py-0 hover:text-[#A07457] transition-colors">Instagram</a></li>
-              <li><a href="#" className="inline-block py-2.5 lg:py-0 hover:text-[#A07457] transition-colors">LinkedIn</a></li>
-            </ul>
-          </div>
 
-          {/* Column 3: Inquiries */}
+          {/* Column 2: Inquiries */}
           <div className="space-y-4">
             <h4 className="font-bold text-[#A07457]">Inquiries</h4>
             <div className="opacity-80 leading-relaxed">
@@ -66,14 +57,14 @@ const ContactFooter: React.FC = () => {
 
           {/* Left: Legal Links */}
           <div className="flex flex-wrap gap-x-5 gap-y-0 md:gap-8">
-            <a href="#" className="py-2.5 lg:py-0 hover:text-[#A07457] transition-colors">Privacy Policy</a>
-            <a href="#" className="py-2.5 lg:py-0 hover:text-[#A07457] transition-colors">Terms &amp; Conditions</a>
-            <a href="#" className="py-2.5 lg:py-0 hover:text-[#A07457] transition-colors">Accessibility Statement</a>
+            <a href="#privacy" className="py-2.5 lg:py-0 hover:text-[#A07457] transition-colors">Privacy Policy</a>
+            <a href="#terms" className="py-2.5 lg:py-0 hover:text-[#A07457] transition-colors">Terms &amp; Conditions</a>
+            <a href="#accessibility" className="py-2.5 lg:py-0 hover:text-[#A07457] transition-colors">Accessibility Statement</a>
           </div>
 
           {/* Right: Copyright */}
           <div className="md:text-right">
-            © 2026 by Sanadacchi x Zaza.
+            © 2026 The Paradigm Group Limited. <span className="whitespace-nowrap">Site by Sanadacchi x Zaza.</span>
           </div>
         </div>
       </div>

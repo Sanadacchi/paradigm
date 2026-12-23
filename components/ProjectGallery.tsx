@@ -57,7 +57,8 @@ const buildRows = (photos: Photo[], targets: number[]) => {
 const pad = (n: number) => String(n).padStart(2, '0');
 
 const ProjectGallery: React.FC<ProjectGalleryProps> = ({ project, origin, snapshot, onClose }) => {
-    const { title, photos, model } = project;
+    const { title, photos, model, location, year, client, summary } = project;
+    const facts = [location, year, client && `Client: ${client}`].filter(Boolean);
     const cover = photos[0];
     const reduceMotion = useReducedMotion();
     const wide = useIsWide();
@@ -177,6 +178,10 @@ const ProjectGallery: React.FC<ProjectGalleryProps> = ({ project, origin, snapsh
                             <p className="font-body text-xs uppercase tracking-[0.3em] text-[#6C5A4C] mb-4">{photos.length} photos</p>
                             <h2 className="font-architectural text-[clamp(1.5rem,6.5vw,4.5rem)] leading-tight uppercase tracking-wider text-balance">{title}</h2>
                             <span className="block mt-4 w-24 sm:w-40 h-1 sm:h-1.5 bg-[#A07457]" />
+                            {facts.length > 0 && (
+                                <p className="mt-6 font-body text-xs sm:text-sm uppercase tracking-[0.2em] text-[#6C5A4C]">{facts.join('  ·  ')}</p>
+                            )}
+                            {summary && <p className="mt-4 max-w-3xl font-body text-base sm:text-lg leading-relaxed opacity-80">{summary}</p>}
                         </motion.header>
 
                         {/* Cover, with the same offset shadow as the card */}

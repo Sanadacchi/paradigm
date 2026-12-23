@@ -11,6 +11,7 @@ import NationwideReach from './components/NationwideReach.tsx';
 import ProjectsShowcase from './components/ProjectsShowcase.tsx';
 import GroupCompanies from './components/GroupCompanies.tsx';
 import ContactFooter from './components/ContactFooter.tsx';
+import LegalPage from './components/LegalPage.tsx';
 
 /**
  * App Component
@@ -49,6 +50,7 @@ export default function App() {
           <ProjectsShowcase />
           <GroupCompanies />
           <ContactFooter />
+          <LegalPage />
 
           {/* Global Scroll Progress Indicator */}
           <motion.div
