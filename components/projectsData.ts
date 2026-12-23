@@ -25,7 +25,7 @@ const backdrops = import.meta.glob<string>('./img/projects/*/backdrop.webp', { e
 const models = import.meta.glob<string>('./img/projects/*/model*.{glb,webp}', { eager: true, query: '?url', import: 'default' });
 
 const source: (ProjectInfo & { id: number; slug: string; title: string; view?: ModelView; sizes: [number, number][]; skip?: number[] })[] = [
-    { id: 1, slug: 'mosque', title: 'Ahmad Nuhu Jumaat Mosque', location: 'Kano State', client: 'Kano State Government',
+    { id: 1, slug: 'mosque', title: 'Kano State Government House Mosque', location: 'Kano State', client: 'Kano State Government',
       summary: 'The interior was developed in close collaboration with the client, responding to the functional demands and protocol of a high-traffic public space. Stone finishes were specified to minimise the appearance of dirt and reduce maintenance, ensuring durability without compromising the elegance of the building.',
       sizes: [
         [1800, 1013], [1800, 1013], [806, 449], [1800, 1013], [1800, 1013], [1800, 1013], [806, 449], [806, 449],
@@ -34,7 +34,7 @@ const source: (ProjectInfo & { id: number; slug: string; title: string; view?: M
     { id: 2, slug: 'africa-house', title: 'Africa House', location: 'Kano', year: '2024', client: 'Kano State Government', view: { around: 0.36, down: 1.37, closer: 1.14 },
       summary: 'Africa House is a 1,500 sqm institutional building commissioned by the Kano State Government, and the largest project in this portfolio. It is defined by geometric precision, monumental simplicity and a perforated facade, whose decorative screen of interlocking geometric motifs gives the building its distinctive identity.',
       sizes: [
-        [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012],
+        [1620, 911], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012],
         [1800, 1012], [1800, 1012], [1012, 1800], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012],
         [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012],
         [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012],
@@ -43,6 +43,8 @@ const source: (ProjectInfo & { id: number; slug: string; title: string; view?: M
     ] },
     { id: 3, slug: 'villa', title: 'Villa', view: { around: 0.3, down: 1.4, closer: 1.3 },
       summary: 'A private residence with stone-clad entrance columns, hipped roofs, decorative screens and landscaped grounds.',
+      // Rooms with furniture still in plastic wrap are left out until they are finished
+      skip: [19, 20, 21, 22, 24, 25, 26, 30, 31, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 55, 56, 57, 58, 59],
       sizes: [
         [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012], [1012, 1800],
         [1012, 1800], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012], [1800, 1012],

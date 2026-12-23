@@ -16,7 +16,7 @@ const Hero: React.FC = () => {
           transition={{ delay: 0.5, duration: 1 }}
           className="font-body text-[0.6rem] sm:text-xs uppercase tracking-[0.4em] pl-[0.4em] sm:tracking-[0.8em] sm:pl-[0.8em] text-[#535150] mb-6 sm:mb-8 [@media(max-height:500px)]:mb-4"
         >
-          From Vision to Reality
+          Architecture that brings
         </motion.p>
         <motion.h1
           initial={{ opacity: 0, scale: 0.95 }}
@@ -24,7 +24,7 @@ const Hero: React.FC = () => {
           transition={{ delay: 0.7, duration: 1.2 }}
           className="font-body text-[clamp(2.5rem,min(12vw,20svh),8rem)] font-bold text-[#535150] leading-none tracking-tighter"
         >
-          STRUCTURAL<br />DYNAMICS
+          VISION<br />TO LIFE
         </motion.h1>
         <motion.a
           href="#companies"

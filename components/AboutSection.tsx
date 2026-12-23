@@ -1,27 +1,21 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import {
-  Building2,
-  Home,
+  Lightbulb,
   DraftingCompass,
-  Factory,
+  LayoutGrid,
   FileText,
-  Trees,
   Box,
-  HardHat,
-  Grid
+  MessagesSquare
 } from 'lucide-react';
 
 const services = [
-  { icon: Building2, label: "Infrastructure Construction" },
-  { icon: Home, label: "Residential Construction" },
-  { icon: DraftingCompass, label: "Civil Engineering" },
-  { icon: Factory, label: "Commercial Construction" },
-  { icon: FileText, label: "Pre-Construction" },
-  { icon: Trees, label: "Landscape Construction" },
-  { icon: Box, label: "Special Projects" },
-  { icon: HardHat, label: "Site Management" },
-  { icon: Grid, label: "Prefabricated Construction" },
+  { icon: Lightbulb, label: "Concept Design" },
+  { icon: DraftingCompass, label: "Detailed Architectural Design" },
+  { icon: LayoutGrid, label: "Space Planning" },
+  { icon: FileText, label: "Technical Documentation" },
+  { icon: Box, label: "3D Visualisation" },
+  { icon: MessagesSquare, label: "Architectural Consultancy" },
 ];
 
 const AboutSection: React.FC = () => (
@@ -53,7 +47,7 @@ const AboutSection: React.FC = () => (
                 group relative p-5 sm:p-6 md:p-8 xl:p-12 hover:bg-[#A07457]/5 transition-colors duration-300 flex flex-col justify-between
                 min-h-[10rem] sm:min-h-[12rem] lg:aspect-square
                 border-b border-[#C6C6C5]/20
-                ${index === services.length - 1 ? 'col-span-2 sm:col-span-1' : index % 2 === 0 ? 'border-r' : ''}
+                ${index === services.length - 1 && services.length % 2 ? 'col-span-2 sm:col-span-1' : index % 2 === 0 ? 'border-r' : ''}
                 ${index % 3 !== 2 ? 'sm:border-r' : 'sm:border-r-0'}
               `}
             >
