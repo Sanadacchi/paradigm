@@ -43,7 +43,8 @@ const ContactFooter: React.FC = () => {
             <h4 className="font-bold text-[#A07457]">Inquiries</h4>
             <div className="opacity-80 leading-relaxed">
               <p className="mb-4">For any inquiries, questions or commendations, please call:</p>
-              <a href="tel:+2341234567890" className="block py-2 lg:py-0 hover:text-[#A07457] transition-colors">+234 123 456 7890</a>
+              <a href="tel:+2347074144444" className="block py-2 lg:py-0 hover:text-[#A07457] transition-colors">Abuja: +234 707 414 4444</a>
+              <a href="tel:+2349139003113" className="block py-2 lg:py-0 lg:mt-1 hover:text-[#A07457] transition-colors">Kano: +234 913 900 3113</a>
             </div>
           </div>
 

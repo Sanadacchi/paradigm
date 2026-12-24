@@ -4,10 +4,10 @@ import { ArrowRight, Target, Users, Briefcase, Handshake } from 'lucide-react';
 import BricksImage from './img/k7mps01.svg';
 
 const stats = [
-  { icon: Target, value: "1986", label: "Year of Establishment" },
-  { icon: Users, value: "150", label: "Professional Employees" },
-  { icon: Briefcase, value: "282", label: "Completed Projects" },
-  { icon: Handshake, value: "35", label: "Business Partners" },
+  { icon: Target, value: "2022", label: "Year of Establishment" },
+  { icon: Users, value: "40+", label: "Professional Employees" },
+  { icon: Briefcase, value: "17", label: "Completed Projects" },
+  { icon: Handshake, value: "4", label: "Companies in the Group" },
 ];
 
 const LogoStory: React.FC = () => {
